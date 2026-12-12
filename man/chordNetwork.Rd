@@ -51,7 +51,8 @@ on the outside of the graph}
 
 \item{fontFamily}{font family for the node text labels.}
 
-\item{labels}{vector containing labels of the categories}
+\item{labels}{vector containing labels of the categories. Newline characters
+start a new line within a label.}
 
 \item{labelDistance}{integer distance in pixels (px) between
 text labels and outer radius.  The default is `30`.}

@@ -16,7 +16,8 @@
 #'        on the outside of the graph
 #' @param fontSize numeric font size in pixels for the node text labels.
 #' @param fontFamily font family for the node text labels.
-#' @param labels vector containing labels of the categories
+#' @param labels vector containing labels of the categories. Newline characters
+#'        start a new line within a label.
 #' @param useTicks integer number of ticks on the radial axis.
 #'        The default is `0` which means no ticks will be drawn.
 #' @param labelDistance integer distance in pixels (px) between

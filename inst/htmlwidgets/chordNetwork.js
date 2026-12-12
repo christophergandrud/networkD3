@@ -76,10 +76,30 @@ HTMLWidgets.widget({
             return "rotate(" + (((d.startAngle + d.endAngle) / 2) * 180 / Math.PI - 90) + ")"
                 + "translate(" + (x.options.height / 2 - x.options.label_distance) + ")"
                 + (((d.startAngle + d.endAngle) / 2) > Math.PI ? "rotate(180)" : "");
-          }).text(function(d) {
-              return x.options.labels[d.index];
           }).attr("font-size", x.options.font_size + "px")
-          .attr("font-family", x.options.font_family);
+          .attr("font-family", x.options.font_family)
+          .each(function(d) {
+            var label = x.options.labels[d.index];
+            if (label == null) return;
+
+            var lines = String(label).split(/\r\n|\r|\n/);
+            if (lines.length === 1) {
+              this.textContent = label;
+              return;
+            }
+
+            // Center the lines at the original baseline and align each one to the arc.
+            var firstLine = .35 - (lines.length - 1) * .6;
+            d3.select(this)
+              .attr("dy", null)
+              .attr("aria-label", label)
+              .selectAll("tspan")
+              .data(lines)
+              .enter().append("tspan")
+              .attr("x", 0)
+              .attr("y", function(line, i) { return (firstLine + i * 1.2) + "em"; })
+              .text(function(line) { return line; });
+          });
       }
 
     if(x.options.use_ticks) {
