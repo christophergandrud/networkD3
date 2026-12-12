@@ -4,6 +4,10 @@
 [Pull Request](https://github.com/christophergandrud/networkD3/pulls) number.
 Please see those for more details.
 
+# Development
+
+- Node labels in `radialNetwork()` render newline characters as line breaks. #280
+
 # 0.4.1
 
 - Minor link changes

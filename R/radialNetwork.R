@@ -1,6 +1,7 @@
 #' Create Reingold-Tilford Tree network diagrams.
 #'
 #' @param List a hierarchical list object with a root node and children.
+#'   Newline characters in node names start a new line in the label.
 #' @param height height for the network graph's frame area in pixels (if
 #'   \code{NULL} then height is automatically determined based on context)
 #' @param width numeric width for the network graph's frame area in pixels (if
