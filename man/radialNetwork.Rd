@@ -25,7 +25,8 @@ radialNetwork(
 )
 }
 \arguments{
-\item{List}{a hierarchical list object with a root node and children.}
+\item{List}{a hierarchical list object with a root node and children.
+Newline characters in node names start a new line in the label.}
 
 \item{height}{height for the network graph's frame area in pixels (if
 \code{NULL} then height is automatically determined based on context)}

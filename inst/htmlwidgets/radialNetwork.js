@@ -122,7 +122,28 @@ HTMLWidgets.widget({
         .style("font", x.options.fontSize + "px " + x.options.fontFamily)
         .style("opacity", x.options.opacity)
         .style("fill", x.options.textColour)
-        .text(function(d) { return d.data.name; });
+        .each(function(d) {
+          var name = d.data.name;
+          if (name == null) return;
+
+          var lines = String(name).split(/\r\n|\r|\n/);
+          if (lines.length === 1) {
+            this.textContent = name;
+            return;
+          }
+
+          // Center the lines around the usual baseline.
+          var firstLine = .31 - (lines.length - 1) * .6;
+          d3.select(this)
+            .attr("aria-label", name)
+            .selectAll("tspan")
+            .data(lines)
+            .enter().append("tspan")
+            .attr("x", 0)
+            .attr("y", function(line, i) { return (firstLine + i * 1.2) + "em"; })
+            .attr("dy", 0)
+            .text(function(line) { return line; });
+        });
 
     // adjust viewBox to fit the bounds of our tree
     s.attr(
