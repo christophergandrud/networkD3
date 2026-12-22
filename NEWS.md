@@ -4,6 +4,10 @@
 [Pull Request](https://github.com/christophergandrud/networkD3/pulls) number.
 Please see those for more details.
 
+# Unreleased
+
+- Document how spaces in Sankey group values affect colour lookup. #242
+
 # 0.4.1
 
 - Minor link changes

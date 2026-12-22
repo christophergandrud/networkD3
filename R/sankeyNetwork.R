@@ -22,7 +22,7 @@
 #' \code{Links}. Used to color the links in the network.
 #' @param units character string describing physical units (if any) for Value
 #' @param colourScale character string specifying the categorical colour
-#' scale for the nodes. See
+#' scale for the nodes and grouped links. See
 #' \url{https://github.com/d3/d3/blob/master/API.md#ordinal-scales}.
 #' @param fontSize numeric font size in pixels for the node text labels.
 #' @param fontFamily font family for the node text labels.
@@ -41,6 +41,13 @@
 #' browser on the client so don't push it too high.
 #' @param sinksRight boolean. If \code{TRUE}, the last nodes are moved to the
 #' right border of the plot.
+#'
+#' @details
+#' Colour lookup uses the part of each \code{NodeGroup} or \code{LinkGroup}
+#' value before its first space. For a custom \code{colourScale}, use group
+#' values without spaces, such as \code{"up-to-date"}, and use the same values
+#' in the scale's domain. The labels supplied through \code{NodeID} can
+#' contain spaces.
 #'
 #' @examples
 #' \dontrun{

@@ -62,7 +62,7 @@ data frame. Must be 0-indexed.}
 \item{units}{character string describing physical units (if any) for Value}
 
 \item{colourScale}{character string specifying the categorical colour
-scale for the nodes. See
+scale for the nodes and grouped links. See
 \url{https://github.com/d3/d3/blob/master/API.md#ordinal-scales}.}
 
 \item{fontSize}{numeric font size in pixels for the node text labels.}
@@ -93,6 +93,13 @@ right border of the plot.}
 }
 \description{
 Create a D3 JavaScript Sankey diagram
+}
+\details{
+Colour lookup uses the part of each \code{NodeGroup} or \code{LinkGroup}
+value before its first space. For a custom \code{colourScale}, use group
+values without spaces, such as \code{"up-to-date"}, and use the same values
+in the scale's domain. The labels supplied through \code{NodeID} can
+contain spaces.
 }
 \examples{
 \dontrun{
